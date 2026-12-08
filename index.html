@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musical Garden</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #f6f2e9;
+            color: #494d40;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            font-weight: normal;
+            letter-spacing: 5px;
+            margin-top: 50px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #77796d;
+            font-size: 14px;
+        }
+
+        .garden {
+            position: relative;
+            max-width: 900px;
+            height: 400px;
+            margin: auto;
+        }
+
+        .flower {
+            position: absolute;
+            width: 140px;
+            height: 180px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .flower1 {
+            left: 4%;
+            top: 35%;
+            transform: scale(0.85);
+        }
+
+        .flower2 {
+            left: 23%;
+            top: 12%;
+            transform: scale(1.1);
+        }
+
+        .flower3 {
+            left: 43%;
+            top: 48%;
+            transform: scale(0.9);
+        }
+
+        .flower4 {
+            left: 63%;
+            top: 15%;
+            transform: scale(1.15);
+        }
+
+        .flower5 {
+            left: 81%;
+            top: 55%;
+            transform: scale(0.75);
+        }
+
+        .stem {
+            position: absolute;
+            left: 67px;
+            top: 78px;
+            width: 5px;
+            height: 76px;
+            background-color: #899f77;
+            border-radius: 5px;
+            transform: rotate(-5deg);
+        }
+
+        .leaf {
+            position: absolute;
+            width: 35px;
+            height: 20px;
+            background-color: #a1b18a;
+            border-radius: 75% 15%;
+        }
+
+        .leaf1 {
+            left: 35px;
+            top: 112px;
+            transform: rotate(45deg);
+        }
+
+        .leaf2 {
+            left: 68px;
+            top: 130px;
+            transform: rotate(-25deg);
+        }
+
+        .head {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            width: 100px;
+            height: 100px;
+            transition: transform 0.2s;
+        }
+
+        .petal {
+            position: absolute;
+            width: 29px;
+            height: 48px;
+            left: 35.5px;
+            top: 1px;
+            background-color: currentColor;
+            border-radius: 50%;
+            transform-origin: 50% 49px;
+        }
+
+        .center {
+            position: absolute;
+            width: 27px;
+            height: 27px;
+            top: 36.5px;
+            left: 36.5px;
+            background-color: #d1ac5e;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .key {
+            position: absolute;
+            top: 161px;
+            left: 0;
+            width: 100%;
+            font-size: 14px;
+            color: #77796d;
+        }
+
+        .flower:hover .head {
+            transform: scale(1.12);
+        }
+
+        .ripple {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            top: 0;
+            left: 0;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .playing .head {
+            animation: move 0.5s;
+        }
+
+        .playing .ripple {
+            animation: ripple 0.5s;
+        }
+
+        @keyframes move {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            30% {
+                transform: rotate(-12deg) scale(1.1);
+            }
+
+            70% {
+                transform: rotate(10deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        #dayNight {
+            background-color: transparent;
+            border: 1px solid #939786;
+            color: #626758;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #dayNight:hover {
+            background-color: #e1e5d7;
+        }
+
+        .hint {
+            letter-spacing: 5px;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        .songbook {
+            max-width: 800px;
+            margin: 20px auto 40px;
+            padding: 20px;
+            border-top: 1px solid #c9cabb;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            font-size: 24px;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        .songs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .song {
+            background-color: transparent;
+            border: 1px solid #b8bcac;
+            color: #626758;
+            border-radius: 5px;
+            padding: 9px 15px;
+            cursor: pointer;
+        }
+
+        .song:hover {
+            background-color: #e1e5d7;
+        }
+
+        .selected {
+            background-color: #e1e5d7;
+        }
+
+        #songTitle {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            font-size: 18px;
+            margin-top: 25px;
+        }
+
+        #musicNotes {
+            font-family: monospace;
+            font-size: 16px;
+            letter-spacing: 2px;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        body.night {
+            background-color: #30394b;
+            color: #f6f2e9;
+        }
+
+        .night p, .night .key {
+            color: #dededb;
+        }
+
+        .night #dayNight, .night .song {
+            color: #f6f2e9;
+            border-color: #b8bcac;
+        }
+
+        .night #dayNight:hover, .night .song:hover, .night .selected {
+            background-color: #505b70;
+        }
+
+        .night .songbook {
+            border-color: #697386;
+        }
+
+        .daySky, .nightSky {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .sun {
+            position: absolute;
+            width: 42px;
+            height: 42px;
+            top: 0;
+            right: 7%;
+            background-color: #ecd19a;
+            border-radius: 50%;
+        }
+
+        .cloud {
+            position: absolute;
+            width: 80px;
+            height: 23px;
+            background-color: #fffdf8;
+            border-radius: 30px;
+            animation: drift 7s ease-in-out infinite alternate;
+        }
+
+        .cloud span {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            top: -16px;
+            left: 16px;
+            background-color: #fffdf8;
+            border-radius: 50%;
+        }
+
+        .cloud1 {
+            top: 22px;
+            left: 7%;
+        }
+
+        .cloud2 {
+            top: 24px;
+            left: 47%;
+            animation-delay: 2s;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(20px);
+            }
+        }
+
+        .nightSky {
+            display: none;
+        }
+
+        .moon {
+            position: absolute;
+            width: 42px;
+            height: 42px;
+            top: 0;
+            right: 7%;
+            background-color: #f0dfb4;
+            border-radius: 50%;
+        }
+
+        .moon span {
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            top: -5px;
+            left: 13px;
+            background-color: #30394b;
+            border-radius: 50%;
+        }
+
+        .star {
+            position: absolute;
+            color: #f0dfb4;
+            font-size: 17px;
+            animation: twinkle 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.3;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .night .daySky {
+            display: none;
+        }
+
+        .night .nightSky {
+            display: block;
+        }
+
+        @media (max-width: 650px) {
+            h1 {
+                font-size: 28px;
+                letter-spacing: 3px;
+            }
+
+            .garden {
+                height: 440px;
+            }
+
+            .flower1 {
+                left: 0;
+                top: 5%;
+                transform: scale(0.7);
+            }
+
+            .flower2 {
+                left: 35%;
+                top: 0;
+                transform: scale(0.8);
+            }
+
+            .flower3 {
+                left: 0;
+                top: 45%;
+                transform: scale(0.75);
+            }
+
+            .flower4 {
+                left: calc(100% - 140px);
+                top: 30%;
+                transform: scale(0.8);
+            }
+
+            .flower5 {
+                left: 35%;
+                top: 60%;
+                transform: scale(0.7);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>MUSICAL GARDEN</h1>
+
+    <p>Click a flower or press a key to play</p>
+
+    <div class="garden">
+
+        <div class="daySky" aria-hidden="true">
+
+            <div class="sun"></div>
+
+            <div class="cloud cloud1">
+                <span></span>
+            </div>
+
+            <div class="cloud cloud2">
+                <span></span>
+            </div>
+
+        </div>
+
+        <div class="nightSky" aria-hidden="true">
+
+            <div class="moon">
+                <span></span>
+            </div>
+
+            <span class="star" style="top: 5%; left: 8%;">✦</span>
+
+            <span class="star" style="top: 0; left: 32%; animation-delay: 0.4s;">✧</span>
+
+            <span class="star" style="top: 15%; left: 48%; animation-delay: 1s;">✦</span>
+
+            <span class="star" style="top: 2%; left: 68%; animation-delay: 0.8s;">✦</span>
+
+            <span class="star" style="top: 41%; left: 91%; animation-delay: 1.2s;">✧</span>
+
+            <span class="star" style="top: 68%; left: 16%; animation-delay: 0.6s;">✧</span>
+
+        </div>
+
+        <button class="flower flower1" aria-label="Play C"></button>
+
+        <button class="flower flower2" aria-label="Play D"></button>
+
+        <button class="flower flower3" aria-label="Play E"></button>
+
+        <button class="flower flower4" aria-label="Play G"></button>
+
+        <button class="flower flower5" aria-label="Play A"></button>
+
+    </div>
+
+    <button id="dayNight">Day / Night</button>
+
+    <p class="hint">A S D F G</p>
+
+    <div class="songbook">
+
+        <h2>Song Example</h2>
+
+        <p>Choose a song and follow the letters</p>
+
+        <div class="songs">
+
+            <button class="song selected">
+                Mary Had a Little Lamb
+            </button>
+
+            <button class="song">
+                Jingle Bells
+            </button>
+
+        </div>
+
+        <h3 id="songTitle">Mary Had a Little Lamb</h3>
+
+        <p id="musicNotes">D S A S D D D
+S S S
+D F F
+D S A S D D D D
+S S D S A</p>
+
+        <p>Play at your own speed.</p>
+
+    </div>
+
+    <script>
+
+        let flowers = document.querySelectorAll(".flower");
+
+        let keys = ["a", "s", "d", "f", "g"];
+
+        let colors = [
+            "#dfa5b2",
+            "#e8c980",
+            "#b5acd5",
+            "#e2b0c9",
+            "#a7c1d3"
+        ];
+
+        let notes = [261.63, 293.66, 329.63, 392, 440];
+
+        let audio;
+
+        for (let i = 0; i < flowers.length; i++) {
+
+            flowers[i].style.color = colors[i];
+
+            flowers[i].innerHTML = `
+                <span class="stem"></span>
+                <span class="leaf leaf1"></span>
+                <span class="leaf leaf2"></span>
+
+                <span class="head">
+                    <span class="ripple"></span>
+                    <span class="center"></span>
+                </span>
+
+                <span class="key">${keys[i].toUpperCase()}</span>
+            `;
+
+            let head = flowers[i].querySelector(".head");
+
+            for (let j = 0; j < 5; j++) {
+
+                let petal = document.createElement("span");
+
+                petal.className = "petal";
+
+                petal.style.transform =
+                    "rotate(" + j * 72 + "deg)";
+
+                head.appendChild(petal);
+            }
+
+            flowers[i].addEventListener("click", function() {
+                playFlower(i);
+            });
+
+            head.addEventListener("animationend", function(event) {
+                if (event.animationName === "move") {
+                    flowers[i].classList.remove("playing");
+                }
+            });
+        }
+
+        function playFlower(i) {
+
+            flowers[i].classList.remove("playing");
+
+            void flowers[i].offsetWidth;
+
+            flowers[i].classList.add("playing");
+
+            playSound(notes[i]);
+        }
+
+        function playSound(note) {
+
+            if (!audio) {
+                audio = new AudioContext();
+            }
+
+            if (audio.state === "suspended") {
+                audio.resume();
+            }
+
+            let sound = audio.createOscillator();
+            let volume = audio.createGain();
+
+            sound.type = "sine";
+            sound.frequency.value = note;
+
+            sound.connect(volume);
+            volume.connect(audio.destination);
+
+            volume.gain.value = 0.15;
+
+            volume.gain.linearRampToValueAtTime(
+                0, audio.currentTime + 0.5
+            );
+
+            sound.start();
+            sound.stop(audio.currentTime + 0.5);
+        }
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.repeat) {
+                return;
+            }
+
+            for (let i = 0; i < keys.length; i++) {
+
+                if (event.key.toLowerCase() === keys[i]) {
+                    playFlower(i);
+                }
+            }
+        });
+
+        let dayNight = document.querySelector("#dayNight");
+
+        dayNight.addEventListener("click", function() {
+            document.body.classList.toggle("night");
+        });
+
+        let songButtons = document.querySelectorAll(".song");
+
+        let songTitle = document.querySelector("#songTitle");
+
+        let musicNotes = document.querySelector("#musicNotes");
+
+        let songs = [
+
+            "D S A S D D D\nS S S\nD F F\nD S A S D D D D\nS S D S A",
+
+            "D D D\nD D D\nD F A S D"
+
+        ];
+
+        for (let i = 0; i < songButtons.length; i++) {
+
+            songButtons[i].addEventListener("click", function() {
+
+                songTitle.textContent =
+                    songButtons[i].textContent.trim();
+
+                musicNotes.textContent = songs[i];
+
+                for (let j = 0; j < songButtons.length; j++) {
+
+                    songButtons[j].classList.remove("selected");
+
+                }
+
+                songButtons[i].classList.add("selected");
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>
+
